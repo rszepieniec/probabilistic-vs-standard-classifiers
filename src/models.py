@@ -41,10 +41,23 @@ def build_model(config=None, probabilistic=False, n_train=None, input_shape=(100
         def kl(q, p, _):
             return tfp.distributions.kl_divergence(q, p) * scale
 
+        def init(mean, stddev):
+            # seed z globalnego RNG numpy (ustawianego w run_or_load), więc inicjalizacja zależy od seeda przebiegu
+            return keras.initializers.RandomNormal(mean, stddev, seed=int(np.random.randint(1, 2**31 - 1)))
+
+        def kernel_posterior():
+            return tfp.layers.default_mean_field_normal_fn(
+                loc_initializer=init(0.0, 0.1), untransformed_scale_initializer=init(-3.0, 0.1))
+
+        def bias_posterior():
+            return tfp.layers.default_mean_field_normal_fn(is_singular=True, loc_initializer=init(0.0, 0.1))
+
         conv = lambda f: tfp.layers.Convolution1DFlipout(
-            f, config["kernel_size"], padding="same", kernel_divergence_fn=kl)
+            f, config["kernel_size"], padding="same", kernel_divergence_fn=kl,
+            kernel_posterior_fn=kernel_posterior(), bias_posterior_fn=bias_posterior())
         dense = lambda units, activation=None: tfp.layers.DenseFlipout(
-            units, activation=activation, kernel_divergence_fn=kl)
+            units, activation=activation, kernel_divergence_fn=kl,
+            kernel_posterior_fn=kernel_posterior(), bias_posterior_fn=bias_posterior())
     else:
         conv = lambda f: keras.layers.Conv1D(f, config["kernel_size"], padding="same")
         dense = lambda units, activation=None: keras.layers.Dense(units, activation=activation)

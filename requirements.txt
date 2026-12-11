@@ -7,5 +7,6 @@ matplotlib
 seaborn
 scikit-learn
 tqdm
+ipywidgets
 jupyterlab
 nbconvert
