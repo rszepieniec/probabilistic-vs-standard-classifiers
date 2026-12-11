@@ -1,0 +1,36 @@
+{
+  "probabilistic": false,
+  "model_config": {
+    "filters": [
+      32,
+      64,
+      64,
+      128
+    ],
+    "kernel_size": 7,
+    "dense_units": 64,
+    "dropout": 0.5,
+    "learning_rate": 0.0003,
+    "batch_size": 64,
+    "epochs": 762,
+    "patience": 102,
+    "class_weight_power": 1.0,
+    "kl_scale": 1.0,
+    "mc_samples": 50
+  },
+  "seed": 1,
+  "data": {
+    "n_train": 1000,
+    "subset": "warstwowy"
+  },
+  "name": "A_n1000_s1_lr0.0003_do0.5",
+  "key": "331cc0f95c",
+  "git": {
+    "commit": "c6c9e61",
+    "dirty": true
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "tensorflow_probability": "0.25.0"
+  }
+}
