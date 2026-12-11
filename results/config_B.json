@@ -1,5 +1,5 @@
 {
-  "run_id": "2026-11-24_22-31-22_B_kl_01",
+  "run_id": "2026-12-09_23-36-11_B_kl_003",
   "config": {
     "filters": [
       32,
@@ -15,7 +15,7 @@
     "epochs": 60,
     "patience": 8,
     "class_weight_power": 1.0,
-    "kl_scale": 0.1,
+    "kl_scale": 0.03,
     "mc_samples": 50
   },
   "model_A_run_id": "2026-11-22_22-10-32_A_bazowy"
